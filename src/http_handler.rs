@@ -91,7 +91,7 @@ async fn get_all_environments(
             } else {
                 // Opcional: ¿Qué pasa si el atributo no es un String? (ej. es un número o booleano)
                 // Aquí podrías manejar otros tipos o simplemente ignorarlo
-                mapa_limpio.insert(clave, "Tipo no soportado o vacío".to_string());
+                mapa_limpio.insert(clave, valor_aws.as_n().unwrap().clone());
             }
         }
 
