@@ -52,7 +52,7 @@ pub(crate) async fn function_handler(event: Request) -> Result<lambda_http::Resp
     let envs = get_all_environments(&dynamo_client, &table_name).await;
 
     return Ok(Response::builder()
-        .status(StatusCode::NOT_FOUND)
+        .status(StatusCode::OK)
         .header("content-type", "application/json")
         .body(serde_json::to_string(&DeployResponse {
             environments: envs
